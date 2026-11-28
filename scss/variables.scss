@@ -1,0 +1,54 @@
+$easy-breakpoints-media: (
+  min: (
+    ty: -1px,
+    sm: 600.1px,
+    md: 800.1px,
+    lg: 1300.1px
+  ),
+  max: (
+    ty: 600px,
+    sm: 800px,
+    md: 1300px,
+    lg: -1px
+  )
+) !default;
+
+$easy-breakpoints-container: (
+  min: (
+    ty: -1px,
+    sm: 600.1px,
+    md: 800.1px,
+    lg: 1300.1px,
+    hd: 1600.1px,
+    xhd: 1920.1px,
+  ),
+  max: (
+    ty: 600px,
+    sm: 800px,
+    md: 1300px,
+    lg: 1600px,
+    hd: 1920px,
+    xhd: -1px,
+  )
+) !default;
+
+$easy-fonts: (
+  display: var(--easy-font-display-family, sans-serif),
+  copy: var(--easy-font-copy-family, sans-serif),
+) !default;
+
+$easy-sizes: (
+  typo: (
+    project: var(--easy-sizes-project-typo, 2),
+    brand: var(--easy-sizes-brand-typo, 2),
+  ),
+  dimension: (
+    project: var(--easy-sizes-project-dimension, 5),
+    brand: var(--easy-sizes-brand-dimension, 5),
+  )
+) !default;
+
+$easy-transition: (
+  timing: var(--easy-transition-timing, 0.3s),
+  easing: var(--easy-transition-easing, ease-in-out),
+) !default;
