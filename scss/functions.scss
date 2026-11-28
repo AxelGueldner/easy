@@ -1,4 +1,3 @@
-
 @function clampMe($clampMin, $clampMax, $winMin: 360, $winMax: 1920) {
   $pxGrowthPerVw: #{calc(($clampMax - $clampMin) / ($winMax - $winMin))};
 

@@ -1,5 +1,8 @@
+@use "variables" as *;
 
-@mixin figure($objectfit: cover) {
+@use "sass:map";
+
+@mixin figure($objectFit: cover) {
   margin: 0;
 
   :is(picture, img, video) {
@@ -9,6 +12,31 @@
   }
 
   :is(img, video) {
-    object-fit: $objectfit;
+    object-fit: $objectFit;
   }
+}
+
+@mixin transition($properties: all, $timing: false, $easing: false) {
+
+  @if not ($timing) {
+    $timing: map.get($easy-transition, timing);
+  }
+
+  @if not ($easing) {
+    $easing: map.get($easy-transition, easing);
+  }
+
+  $response: null;
+
+  @each $property in $properties {
+    @if $response {
+      $response:
+        #{$response},
+        #{$property} #{$timing} #{$timing};
+    } @else {
+      $response: #{$property} #{$timing} #{$timing};
+    }
+  }
+
+  transition: $response;
 }

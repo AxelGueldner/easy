@@ -1,0 +1,34 @@
+@use "variables" as *;
+@use "functions" as *;
+
+@use "sass:map";
+
+@function typo($figmaValue: false, $easyRem: true, $baseValue: false) {
+
+  @if not ($baseValue) {
+    $baseValue: map.get($easy-sizes, typo, project);
+  }
+
+  $brandValue: map.get($easy-sizes, typo, brand);
+
+  @if ($easyRem) {
+    @return calc( clampMe($figmaValue / $baseValue) * $brandValue)
+  } @else {
+    @return calc(($figmaValue / $baseValue) * $brandValue)
+  }
+}
+
+@function dimension($figmaValue: false, $easyRem: true, $baseValue: false) {
+
+  @if not ($baseValue) {
+    $baseValue: map.get($easy-sizes, dimension, project);
+  }
+
+  $brandValue: map.get($easy-sizes, dimension, brand);
+
+  @if ($easyRem) {
+    @return calc( clampMe($figmaValue / $baseValue) * $brandValue)
+  } @else {
+    @return calc(($figmaValue / $baseValue) * $brandValue)
+  }
+}

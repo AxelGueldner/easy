@@ -1,10 +1,14 @@
 @forward "_border" as border-*;
+@forward "_breakpoints" as breakpoints-*;
 @forward "_flex" as flex-*;
+@forward "_isInSite" as isInSite-*;
 @forward "_margin" as margin-*;
 @forward "_padding" as padding-*;
+@forward "_size" as size-*;
 
 @forward "_grid";
 @forward "_helper";
 @forward "_strip";
 
 @forward "functions";
+@forward "variables";

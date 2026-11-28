@@ -1,0 +1,41 @@
+@use "variables" as *;
+
+@use "sass:map";
+
+@mixin media($min: false, $max: false) {
+  $minWidth: map.get($easy-breakpoints-media, min, $min);
+  $maxWidth: map.get($easy-breakpoints-media, max, $max);
+
+  @if ($min and not $max) {
+    @media (min-width: #{$minWidth}) {
+      @content;
+    }
+  } @else if ($max and not $min) {
+    @media (max-width: #{$maxWidth}) {
+      @content;
+    }
+  } @else {
+    @media (max-width: #{$maxWidth}) and (min-width: #{$minWidth}) {
+      @content;
+    }
+  }
+}
+
+@mixin container($id: subcontainer, $min: false, $max: false) {
+  $minWidth: map.get($easy-breakpoints-container, min, $min);
+  $maxWidth: map.get($easy-breakpoints-container, max, $max);
+
+  @if ($min and not $max) {
+    @container #{$id} (min-width: #{$minWidth}) {
+      @content;
+    }
+  } @else if ($max and not $min) {
+    @container #{$id} (max-width: #{$maxWidth}) {
+      @content;
+    }
+  } @else {
+    @container #{$id} (max-width: #{$maxWidth}) and (min-width: #{$minWidth}) {
+      @content;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+@function createSiteSelector($sites, $boolOperator) {
+  $selector: null;
+
+  @each $site in $sites {
+    @if $selector {
+      $selector: "#{$selector} #{$boolOperator} (--project-site: #{$site})";
+    } @else {
+      $selector: "(--project-site: #{$site})";
+    }
+  }
+  @return $selector;
+}
+
+@mixin whitelist($sites) {
+  $selector: createSiteSelector($sites, or);
+
+  @container style(#{$selector}) {
+    @content;
+  }
+}
+
+@mixin blacklist($sites) {
+  $selector: createSiteSelector($sites, or);
+
+  @container style(not (#{$selector})) {
+    @content;
+  }
+}
