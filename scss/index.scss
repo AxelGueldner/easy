@@ -1,3 +1,5 @@
+@forward "variables";
+
 @forward "_border" as border-*;
 @forward "_breakpoints" as breakpoints-*;
 @forward "_flex" as flex-*;
@@ -12,4 +14,3 @@
 @forward "_strip";
 
 @forward "functions";
-@forward "variables";
