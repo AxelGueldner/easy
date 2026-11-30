@@ -206,6 +206,18 @@ Will be forwarded with no prefix.
 }
 ```
 
+### Font Functions
+In cooperation with the $easy-fonts variable set, we have the two font functions that will be used to define the textStyles of a project.
+```scss
+@mixin title-h1($fontWidth: 900, $fontStyle: normal) {
+  font: easy-font-display($fontWidth, $fontStyle, var(--size-map-article-title-h1-fontsize), var(--size-map-article-title-h1-lineheight));
+}
+
+@mixin copy-default($fontWidth: 400, $fontStyle: normal) {
+  font: easy-font-text($fontWidth, $fontStyle, var(--size-map-article-copy-default-fontsize), var(--size-map-article-copy-default-lineheight));
+}
+```
+
 
 ### Functions
 #### ClampMe
@@ -246,6 +258,13 @@ Will use the $easy-transition variable set.
 ```scss
 .myElement {
   @include easy-transition(color opacity, 1s, ease-out);
+}
+```
+#### ColorSwap
+swaps the prefered-color-sheme. What should be dark will be light and vice versa.
+```scss
+.myElement {
+  @include easy-colorSwap();
 }
 ```
 

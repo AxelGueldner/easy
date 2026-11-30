@@ -1,0 +1,13 @@
+@use "sass:map";
+
+@function _generic($weight, $style, $size, $lineHeight, $fontFamily) {
+  @return #{$weight} #{$style} #{$size} / #{$lineHeight} #{$fontFamily};
+}
+
+@function copy($weight, $style, $size, $lineHeight) {
+  @return _generic($weight, $style, $size, $lineHeight, map.get($easy-fonts, copy));
+}
+
+@function display($weight, $style, $size, $lineHeight) {
+  @return _generic($weight, $style, $size, $lineHeight, map.get($easy-fonts, display));
+}

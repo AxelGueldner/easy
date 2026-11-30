@@ -40,3 +40,12 @@
 
   transition: $response;
 }
+
+@mixin colorSwap() {
+  @media (prefers-color-scheme: light) {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    color-scheme: light;
+  }
+}
